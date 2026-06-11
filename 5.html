@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interview Skills - Professional Development</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e8f0fe 0%, #f0f4ff 100%);
+      color: #1a2a4f;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      border-bottom: 5px solid #ffd700;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    .container-custom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    
+
+    /* Section Cards */
+    .section-card {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .section-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e3c72;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #ffd700;
+      display: inline-block;
+    }
+
+    /* Quote Box */
+    .quote-box {
+      background: linear-gradient(135deg, #e8f0fe, #f0f4ff);
+      border-left: 5px solid #ffd700;
+      padding: 20px 25px;
+      border-radius: 16px;
+      margin: 20px 0;
+      font-style: italic;
+    }
+
+    /* Comparison Grid */
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .unsuccessful-box, .successful-box {
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .unsuccessful-box {
+      background: #ffebee;
+      border-left: 5px solid #e53935;
+    }
+
+    .successful-box {
+      background: #e8f5e9;
+      border-left: 5px solid #43a047;
+    }
+
+    .box-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .box-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .box-list li {
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .box-list li i {
+      font-size: 0.8rem;
+    }
+
+    /* 6 C's Grid */
+    .six-c-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .c-card {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      border-radius: 16px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .c-card h4 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .c-card p {
+      font-size: 0.8rem;
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    /* Language Support Grid */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .lang-card {
+      background: #f8f9fa;
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .lang-card h4 {
+      color: #1e3c72;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .lang-card p {
+      font-size: 0.85rem;
+      margin-bottom: 8px;
+      color: #5a6e8a;
+    }
+
+    /* Interview Structure */
+    .structure-steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .step {
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      color: #1e3c72;
+      padding: 10px 20px;
+      border-radius: 30px;
+      font-weight: 600;
+    }
+
+    /* Example Answer */
+    .example-box {
+      background: #e8f0fe;
+      border-radius: 16px;
+      padding: 20px;
+      margin: 15px 0;
+      border-left: 5px solid #ffd700;
+    }
+
+    /* Reflection Cards */
+    .reflection-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .reflection-card {
+      background: white;
+      border-radius: 24px;
+      padding: 35px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .reflection-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .reflection-interesting {
+      border-left: 5px solid #ff9800;
+    }
+
+    .reflection-learnt {
+      border-left: 5px solid #4caf50;
+    }
+
+    .reflection-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reflection-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .reflection-list li {
+      padding: 12px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .reflection-list li:last-child {
+      border-bottom: none;
+    }
+
+    .reflection-list li i {
+      font-size: 1.2rem;
+      margin-top: 2px;
+    }
+
+    /* Self Reflection Questions */
+    .self-reflection {
+      background: linear-gradient(135deg, #fff8e1, #ffecb3);
+      border-radius: 20px;
+      padding: 25px;
+      margin: 30px 0;
+    }
+
+    .self-reflection h4 {
+      color: #1e3c72;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .self-reflection-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .self-reflection-list li {
+      padding: 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Navigation Buttons */
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 20px 0 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 14px 35px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-home {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+    }
+
+    .btn-home:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(30,60,114,0.3);
+      color: white;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      color: #1e3c72;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255,215,0,0.4);
+      color: #1e3c72;
+    }
+
+    .btn-ref {
+      background: white;
+      color: #1e3c72;
+      border: 2px solid #1e3c72;
+    }
+
+    .btn-ref:hover {
+      background: #1e3c72;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer {
+      background: #1e3c72;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 { font-size: 1.6rem; }
+      .reflection-wrapper { grid-template-columns: 1fr; }
+      .comparison-grid { grid-template-columns: 1fr; }
+      .reflection-title { font-size: 1.4rem; }
+      .learning-title { font-size: 1.3rem; }
+      .nav-btn { padding: 10px 20px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1><i class="fas fa-handshake"></i> Interview Skills</h1>
+    <p>Mastering the Art of Job Interviews</p>
+  </div>
+
+  <div class="container-custom">
+
+
+    <!-- What is a Job Interview -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-question-circle"></i> What is a Job Interview?</h3>
+      <p>A job interview is a conversation between a job applicant and a representative of the organization that is looking forward to hiring the interviewee. Everyone involved has a common purpose — getting information and evidence.</p>
+      <div class="quote-box">
+        <i class="fas fa-quote-left" style="color: #ffd700; margin-right: 10px;"></i>
+        "Job interviews are scary, even when you've prepared thoroughly. But when you are prepared, you can harness the adrenaline to work for you so that you put your best foot forward and get the job you want."
+        <br><strong>— Locker & Kaczmarek, 2007</strong>
+      </div>
+    </div>
+
+    <!-- Non-Verbal Communication Stats -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-chart-pie"></i> The Power of Non-Verbal Communication</h3>
+      <div class="row text-center">
+        <div class="col-md-4 mb-3">
+          <div style="background: #ff9800; border-radius: 50%; width: 120px; height: 120px; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: white; font-weight: 700; font-size: 1.5rem;">7%</div>
+          <p class="mt-2"><strong>Words</strong></p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div style="background: #ffc107; border-radius: 50%; width: 120px; height: 120px; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: #1e3c72; font-weight: 700; font-size: 1.5rem;">38%</div>
+          <p class="mt-2"><strong>Tone of Voice</strong></p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div style="background: #ffd700; border-radius: 50%; width: 120px; height: 120px; margin: 0 auto; display: flex; align-items: center; justify-content: center; color: #1e3c72; font-weight: 700; font-size: 1.5rem;">55%</div>
+          <p class="mt-2"><strong>Body Language</strong></p>
+        </div>
+      </div>
+      <p class="text-center"><strong>93% of face-to-face communication is via non-verbal channels!</strong></p>
+    </div>
+
+    <!-- Successful vs Unsuccessful Candidates -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-chart-line"></i> Successful vs Unsuccessful Candidates</h3>
+      <div class="comparison-grid">
+        <div class="unsuccessful-box">
+          <h4 class="box-title" style="color: #c62828;"><i class="fas fa-times-circle"></i> Unsuccessful Candidates</h4>
+          <ul class="box-list">
+            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #c62828;"></i> Had vague ideas</li>
+            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #c62828;"></i> Rarely used company name</li>
+            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #c62828;"></i> Didn't know about the company</li>
+            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #c62828;"></i> Responded in neutral tone</li>
+            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #c62828;"></i> Made little eye contact</li>
+            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #c62828;"></i> Gave short answers</li>
+            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #c62828;"></i> Asked few questions</li>
+          </ul>
+        </div>
+        <div class="successful-box">
+          <h4 class="box-title" style="color: #2e7d32;"><i class="fas fa-check-circle"></i> Successful Candidates</h4>
+          <ul class="box-list">
+            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #2e7d32;"></i> Were specific and consistent</li>
+            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #2e7d32;"></i> Used the company name</li>
+            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #2e7d32;"></i> Showed research about company</li>
+            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #2e7d32;"></i> Made eye contact often, SMILED</li>
+            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #2e7d32;"></i> Used technical jargon</li>
+            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #2e7d32;"></i> Answered with specifics</li>
+            <li><i class="fas fa-circle" style="font-size: 0.5rem; color: #2e7d32;"></i> Asked questions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 C's of Communication -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-comments"></i> 6 C's of Effective Communication</h3>
+      <div class="six-c-grid">
+        <div class="c-card"><h4>Clear</h4><p>Present information clearly</p></div>
+        <div class="c-card"><h4>Concise</h4><p>Don't be long-winded</p></div>
+        <div class="c-card"><h4>Correct</h4><p>Avoid misleading information</p></div>
+        <div class="c-card"><h4>Complete</h4><p>Give all necessary information</p></div>
+        <div class="c-card"><h4>Concrete</h4><p>Use examples and stories</p></div>
+        <div class="c-card"><h4>Courteous</h4><p>Be polite</p></div>
+      </div>
+    </div>
+
+    <!-- Language Support -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-language"></i> Language Support for Interviews</h3>
+      <div class="lang-grid">
+        <div class="lang-card">
+          <h4><i class="fas fa-user"></i> Describing Personality</h4>
+          <p>I'm good at meeting deadlines</p>
+          <p>I'm skilled at working under pressure</p>
+          <p>I have a flair for problem-solving</p>
+          <p>I am passionate about my work</p>
+        </div>
+        <div class="lang-card">
+          <h4><i class="fas fa-graduation-cap"></i> Describing Education</h4>
+          <p>I have a degree/diploma in...</p>
+          <p>I have completed a degree in...</p>
+          <p>I recently graduated from...</p>
+        </div>
+        <div class="lang-card">
+          <h4><i class="fas fa-briefcase"></i> Describing Experience</h4>
+          <p>I have five years of experience as...</p>
+          <p>From 2013 to 2016, I worked as...</p>
+          <p>At university, I volunteered as...</p>
+        </div>
+        <div class="lang-card">
+          <h4><i class="fas fa-chart-line"></i> Describing Future Goals</h4>
+          <p>I'm looking to further my skills in...</p>
+          <p>I want to further my career as...</p>
+          <p>I feel my skillset is a perfect fit</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interview Structure -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-sitemap"></i> Interview Structure</h3>
+      <div class="structure-steps">
+        <span class="step"><i class="fas fa-hand-wave"></i> Introduction</span>
+        <span class="step"><i class="fas fa-microphone-alt"></i> Evidence-Speaking</span>
+        <span class="step"><i class="fas fa-question"></i> Your Questions</span>
+        <span class="step"><i class="fas fa-door-closed"></i> Closure</span>
+      </div>
+      
+      <h4 class="mt-3">Sample Answer Structure (STAR Method)</h4>
+      <div class="example-box">
+        <strong>Question:</strong> "Tell us about a challenge you've faced and how you handled it"<br><br>
+        <strong>Answer:</strong> "In my last job, we were facing a tough deadline and my boss was out for the day. Our client was expecting a project to be delivered by 5PM, but we were far behind schedule. I took the lead on the project, delegated tasks to the four other team members in a way that utilized everyone's strengths best. Then I re-organized my own personal tasks so I could dedicate my entire day to contributing to this project. The project was a success and we delivered the work on-time. I went on to lead more projects after that, and used what I learned to be a better project manager."
+      </div>
+    </div>
+
+    <!-- Mock Interview Evaluation -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-clipboard-list"></i> Mock Interview Evaluation Criteria</h3>
+      <div class="row">
+        <div class="col-md-6">
+          <h4><i class="fas fa-users"></i> Nonverbal Behaviours</h4>
+          <ul class="box-list">
+            <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Eye contact</li>
+            <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Posture and body language</li>
+            <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Smiling and enthusiasm</li>
+            <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Professional appearance</li>
+          </ul>
+        </div>
+        <div class="col-md-6">
+          <h4><i class="fas fa-comments"></i> Verbal Behaviours</h4>
+          <ul class="box-list">
+            <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Clarity of responses</li>
+            <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Use of examples</li>
+            <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Asking relevant questions</li>
+            <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Active listening</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- What Was Interesting & What I Learnt -->
+    <div class="reflection-wrapper">
+      
+      <div class="reflection-card reflection-interesting">
+        <div class="reflection-title">
+          <i class="fas fa-lightbulb" style="color: #ff9800;"></i>
+          <span>What Was Interesting</span>
+        </div>
+        <ul class="reflection-list">
+          <li><i class="fas fa-chart-pie" style="color: #ff9800;"></i> <strong>93% of communication is non-verbal</strong> — Only 7% comes from actual words!</li>
+          <li><i class="fas fa-smile" style="color: #ff9800;"></i> <strong>Smiling matters</strong> — Successful candidates smile and make eye contact often</li>
+          <li><i class="fas fa-search" style="color: #ff9800;"></i> <strong>Researching the company</strong> — Using the company name shows preparation</li>
+          <li><i class="fas fa-microphone" style="color: #ff9800;"></i> <strong>The STAR method</strong> — Structuring answers with Situation, Task, Action, Result</li>
+          <li><i class="fas fa-question" style="color: #ff9800;"></i> <strong>Asking questions</strong> — Successful candidates always ask questions back</li>
+        </ul>
+      </div>
+
+      <div class="reflection-card reflection-learnt">
+        <div class="reflection-title">
+          <i class="fas fa-graduation-cap" style="color: #4caf50;"></i>
+          <span>What I Learnt</span>
+        </div>
+        <ul class="reflection-list">
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Preparation is key — research the company and role thoroughly</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Body language speaks louder than words — sit straight, maintain eye contact</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Use the 6 C's — Clear, Concise, Correct, Complete, Concrete, Courteous</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Practice active listening — pay attention, show you're listening, respond appropriately</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Always have questions ready for the interviewer</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Mock interviews help identify strengths and weaknesses before the real one</li>
+        </ul>
+      </div>
+    </div>
+
+  
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+      <a href="index.html" class="nav-btn btn-home">
+        <i class="fas fa-home"></i> Back to Home
+      </a>
+      <a href="7.html" class="nav-btn btn-next">
+        Next Chapter <i class="fas fa-arrow-right"></i>
+      </a>
+      <a href="#" class="nav-btn btn-ref">
+        <i class="fas fa-book"></i> References
+      </a>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p><i class="fas fa-handshake"></i> Interview Skills | Professional Skills Development</p>
+    <p style="font-size: 0.8rem;">"When you are prepared, you can harness the adrenaline to work for you"</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

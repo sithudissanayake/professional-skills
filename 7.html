@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Etiquettes - Telephone, Email & Workplace</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e8f0fe 0%, #f0f4ff 100%);
+      color: #1a2a4f;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      border-bottom: 5px solid #ffd700;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    .container-custom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .section-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e3c72;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #ffd700;
+      display: inline-block;
+    }
+
+    /* Grid Layouts */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .tip-card {
+      background: linear-gradient(135deg, #f8f9fa, white);
+      border-radius: 20px;
+      padding: 20px;
+      transition: all 0.3s;
+      border: 1px solid #eef2f7;
+    }
+
+    .tip-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      border-color: #ffd700;
+    }
+
+    .tip-card h4 {
+      color: #1e3c72;
+      font-weight: 700;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .tip-card h4 i {
+      color: #ffd700;
+    }
+
+    .tip-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .tip-list li {
+      padding: 8px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .tip-list li i {
+      color: #ffd700;
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    /* Comparison Table */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+
+    .comparison-table th, .comparison-table td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .comparison-table th {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      font-weight: 600;
+    }
+
+    .bad-example {
+      background: #ffebee;
+      color: #c62828;
+    }
+
+    .good-example {
+      background: #e8f5e9;
+      color: #2e7d32;
+    }
+
+    /* Email Structure */
+    .email-structure {
+      background: #f8f9fa;
+      border-radius: 20px;
+      padding: 20px;
+      margin: 20px 0;
+      border-left: 5px solid #ffd700;
+    }
+
+    .email-field {
+      padding: 8px 0;
+      border-bottom: 1px solid #eef2f7;
+      font-family: monospace;
+    }
+
+    /* Code of Ethics List */
+    .ethics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .ethics-item {
+      background: linear-gradient(135deg, #e8f0fe, #f0f4ff);
+      border-radius: 16px;
+      padding: 15px;
+      text-align: center;
+    }
+
+    .ethics-item i {
+      font-size: 1.8rem;
+      color: #1e3c72;
+      margin-bottom: 10px;
+    }
+
+    /* Reflection Cards */
+    .reflection-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .reflection-card {
+      background: white;
+      border-radius: 24px;
+      padding: 35px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .reflection-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .reflection-interesting {
+      border-left: 5px solid #ff9800;
+    }
+
+    .reflection-learnt {
+      border-left: 5px solid #4caf50;
+    }
+
+    .reflection-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reflection-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .reflection-list li {
+      padding: 12px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .reflection-list li:last-child {
+      border-bottom: none;
+    }
+
+    .reflection-list li i {
+      font-size: 1.2rem;
+      margin-top: 2px;
+    }
+
+    /* Navigation Buttons */
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 20px 0 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 14px 35px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-home {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+    }
+
+    .btn-home:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(30,60,114,0.3);
+      color: white;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      color: #1e3c72;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255,215,0,0.4);
+      color: #1e3c72;
+    }
+
+    .btn-ref {
+      background: white;
+      color: #1e3c72;
+      border: 2px solid #1e3c72;
+    }
+
+    .btn-ref:hover {
+      background: #1e3c72;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer {
+      background: #1e3c72;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 { font-size: 1.6rem; }
+      .reflection-wrapper { grid-template-columns: 1fr; }
+      .reflection-title { font-size: 1.4rem; }
+      .nav-btn { padding: 10px 20px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1><i class="fas fa-phone-alt"></i> Professional Etiquettes</h1>
+    <p>Telephone Etiquette · Email Netiquettes · Workplace Ethics</p>
+  </div>
+
+  <div class="container-custom">
+
+    <!-- ==================== TELEPHONE ETIQUETTE ==================== -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-phone"></i> Telephone Etiquette</h3>
+      
+      <h4>Professional Jargon Used in Telephone Conversations</h4>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h4><i class="fas fa-language"></i> Common Phrases</h4>
+          <ul class="tip-list">
+            <li><i class="fas fa-circle"></i> "May I put you on hold?"</li>
+            <li><i class="fas fa-circle"></i> "Thank you for holding"</li>
+            <li><i class="fas fa-circle"></i> "May I ask who's calling?"</li>
+            <li><i class="fas fa-circle"></i> "I'll transfer you to..."</li>
+            <li><i class="fas fa-circle"></i> "Could you please spell that for me?"</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h4><i class="fas fa-ban"></i> Phrases to Avoid</h4>
+          <ul class="tip-list">
+            <li><i class="fas fa-circle"></i> "Hang on" / "Hold on"</li>
+            <li><i class="fas fa-circle"></i> "I can't hear you, speak up!"</li>
+            <li><i class="fas fa-circle"></i> "That's not my job"</li>
+            <li><i class="fas fa-circle"></i> "He's not here"</li>
+            <li><i class="fas fa-circle"></i> "Call back later"</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>Rules of Telephone Etiquette</h4>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h4><i class="fas fa-bell"></i> Answering Calls</h4>
+          <ul class="tip-list">
+            <li><i class="fas fa-check-circle"></i> Answer within 2-3 rings</li>
+            <li><i class="fas fa-check-circle"></i> Speak directly into the mouthpiece</li>
+            <li><i class="fas fa-check-circle"></i> Smile while speaking (your voice reflects it)</li>
+            <li><i class="fas fa-check-circle"></i> Identify yourself and your department</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h4><i class="fas fa-pause-circle"></i> Putting on Hold</h4>
+          <ul class="tip-list">
+            <li><i class="fas fa-check-circle"></i> Always ask permission first</li>
+            <li><i class="fas fa-check-circle"></i> Explain why you're putting them on hold</li>
+            <li><i class="fas fa-check-circle"></i> Provide a time frame</li>
+            <li><i class="fas fa-check-circle"></i> Check back every 30-45 seconds</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h4><i class="fas fa-exchange-alt"></i> Transferring Calls</h4>
+          <ul class="tip-list">
+            <li><i class="fas fa-check-circle"></i> Explain reason for transfer</li>
+            <li><i class="fas fa-check-circle"></i> Verify with caller before transferring</li>
+            <li><i class="fas fa-check-circle"></i> Give the name and number of the person</li>
+            <li><i class="fas fa-check-circle"></i> Announce the transfer to the recipient</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h4><i class="fas fa-pen"></i> Taking Messages</h4>
+          <ul class="tip-list">
+            <li><i class="fas fa-check-circle"></i> Get caller's name (spell correctly)</li>
+            <li><i class="fas fa-check-circle"></i> Record date and time</li>
+            <li><i class="fas fa-check-circle"></i> Note the message and action needed</li>
+            <li><i class="fas fa-check-circle"></i> Deliver promptly and confidentially</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>Developing Effective Listening & Speaking Skills</h4>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h4><i class="fas fa-ear-listen"></i> Active Listening</h4>
+          <ul class="tip-list">
+            <li><i class="fas fa-check-circle"></i> Pay full attention - no multitasking</li>
+            <li><i class="fas fa-check-circle"></i> Show you're listening with verbal cues</li>
+            <li><i class="fas fa-check-circle"></i> Seek clarification if unclear</li>
+            <li><i class="fas fa-check-circle"></i> Take notes during the conversation</li>
+            <li><i class="fas fa-check-circle"></i> Repeat back key information to confirm</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h4><i class="fas fa-microphone-alt"></i> Effective Speaking</h4>
+          <ul class="tip-list">
+            <li><i class="fas fa-check-circle"></i> Speak clearly and at moderate pace</li>
+            <li><i class="fas fa-check-circle"></i> Use professional vocabulary</li>
+            <li><i class="fas fa-check-circle"></i> Be concise and get to the point</li>
+            <li><i class="fas fa-check-circle"></i> Use positive language</li>
+            <li><i class="fas fa-check-circle"></i> End with a clear closing and "goodbye"</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== EMAIL NETIQUETTES ==================== -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-envelope"></i> Email Netiquettes</h3>
+
+      <h4>Proper Email Structure for Business Correspondence</h4>
+      <div class="email-structure">
+        <div class="email-field"><strong>To:</strong> [Recipient's professional email address]</div>
+        <div class="email-field"><strong>Subject:</strong> Clear, specific, keyword-rich (e.g., "Job Application - Marketing Associate")</div>
+        <div class="email-field"><strong>Greeting:</strong> Dear Mr./Ms./Dr./Professor [Last Name],</div>
+        <div class="email-field"><strong>Opening:</strong> Introduce yourself and state the purpose clearly</div>
+        <div class="email-field"><strong>Body:</strong> Provide necessary details in short, clear paragraphs</div>
+        <div class="email-field"><strong>Closing:</strong> Call to action or next steps</div>
+        <div class="email-field"><strong>Sign-off:</strong> Best regards, / Sincerely, / Kind regards,</div>
+        <div class="email-field"><strong>Signature:</strong> Full name, position, company, contact info</div>
+      </div>
+
+      <h4>Do's and Don'ts of Email Etiquette</h4>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h4><i class="fas fa-check-circle" style="color: #4caf50;"></i> Do's</h4>
+          <ul class="tip-list">
+            <li><i class="fas fa-check"></i> Use a clear, specific subject line</li>
+            <li><i class="fas fa-check"></i> Use proper salutation (Dear Mr./Ms.)</li>
+            <li><i class="fas fa-check"></i> Proofread for spelling and grammar</li>
+            <li><i class="fas fa-check"></i> Keep paragraphs short and focused</li>
+            <li><i class="fas fa-check"></i> Use professional closing with full name</li>
+            <li><i class="fas fa-check"></i> Reply within 24 hours</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h4><i class="fas fa-times-circle" style="color: #e53935;"></i> Don'ts</h4>
+          <ul class="tip-list">
+            <li><i class="fas fa-times"></i> DON'T write in ALL CAPS (shouting)</li>
+            <li><i class="fas fa-times"></i> DON'T use text abbreviations (LOL, IDK)</li>
+            <li><i class="fas fa-times"></i> DON'T use emojis in formal emails</li>
+            <li><i class="fas fa-times"></i> DON'T share confidential information</li>
+            <li><i class="fas fa-times"></i> DON'T use "Reply All" unnecessarily</li>
+            <li><i class="fas fa-times"></i> DON'T send angry emails immediately</li>
+          </ul>
+        </div>
+      </div>
+
+      <h4>Good vs Bad Email Examples</h4>
+      <div class="tips-grid">
+        <div class="tip-card bad-example">
+          <h4><i class="fas fa-thumbs-down"></i> Bad Email</h4>
+          <p><strong>Subject:</strong> I really, really want this job</p>
+          <p><strong>Greeting:</strong> Hey David,</p>
+          <p><strong>Body:</strong> I'm writing about the ad for store manager. I've just FINISHED high school! I think I'd be good for this job.</p>
+          <p><strong>Closing:</strong> See ya! - Jerry</p>
+          <p class="mt-2"><strong>Problems:</strong> Full sentence in subject, informal greeting, exclamation marks, all caps, no signature</p>
+        </div>
+        <div class="tip-card good-example">
+          <h4><i class="fas fa-thumbs-up"></i> Good Email</h4>
+          <p><strong>Subject:</strong> Application for Store Manager Position</p>
+          <p><strong>Greeting:</strong> Dear Mr. Percy,</p>
+          <p><strong>Body:</strong> I am writing to apply for the Store Manager position advertised on Findajob. I have completed high school and have three years of retail experience.</p>
+          <p><strong>Closing:</strong> Yours sincerely, Jerry Jones</p>
+          <p class="mt-2"><strong>Good points:</strong> Clear subject, formal greeting, professional tone, full signature</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== CONSTRUCTING EFFECTIVE CONVERSATIONS ==================== -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-comments"></i> Constructing Effective Conversations</h3>
+      
+      <h4>Professional vs Unprofessional Language</h4>
+      <table class="comparison-table">
+        <thead>
+          <tr><th>Instead of...</th><th>Say...</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="bad-example">"I want to cancel my appointment"</td><td class="good-example">"Could I please cancel my appointment?"</td></tr>
+          <tr><td class="bad-example">"I need you to..."</td><td class="good-example">"Would you mind...?" / "Could you please...?"</td></tr>
+          <tr><td class="bad-example">"That's not my job"</td><td class="good-example">"Let me transfer you to the right person"</td></tr>
+          <tr><td class="bad-example">"I have a problem"</td><td class="good-example">"I am having some difficulty with..."</td></tr>
+          <tr><td class="bad-example">"Hang on"</td><td class="good-example">"May I put you on hold for a moment?"</td></tr>
+        </tbody>
+      </table>
+
+      <h4>Tips for Effective Conversation Construction</h4>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <h4><i class="fas fa-bullhorn"></i> Opening the Conversation</h4>
+          <ul class="tip-list">
+            <li><i class="fas fa-circle"></i> Greet professionally</li>
+            <li><i class="fas fa-circle"></i> State your name and purpose</li>
+            <li><i class="fas fa-circle"></i> Ask if it's a good time to talk</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h4><i class="fas fa-exchange-alt"></i> During the Conversation</h4>
+          <ul class="tip-list">
+            <li><i class="fas fa-circle"></i> Use active listening cues ("I see", "Understood")</li>
+            <li><i class="fas fa-circle"></i> Ask clarifying questions</li>
+            <li><i class="fas fa-circle"></i> Summarize key points</li>
+            <li><i class="fas fa-circle"></i> Stay calm and professional</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <h4><i class="fas fa-door-open"></i> Closing the Conversation</h4>
+          <ul class="tip-list">
+            <li><i class="fas fa-circle"></i> Summarize action items</li>
+            <li><i class="fas fa-circle"></i> State next steps</li>
+            <li><i class="fas fa-circle"></i> Thank the person</li>
+            <li><i class="fas fa-circle"></i> End with "Goodbye" (not "bye-bye" or "see ya")</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== PROFESSIONAL RESPONSIBILITY & CODE OF ETHICS ==================== -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-gavel"></i> Professional Responsibility & Code of Ethics</h3>
+
+      <div class="ethics-grid">
+        <div class="ethics-item"><i class="fas fa-users"></i><br><strong>Respect</strong><br>Treat all colleagues with dignity</div>
+        <div class="ethics-item"><i class="fas fa-user-shield"></i><br><strong>Confidentiality</strong><br>Protect sensitive information</div>
+        <div class="ethics-item"><i class="fas fa-clock"></i><br><strong>Punctuality</strong><br>Respect others' time</div>
+        <div class="ethics-item"><i class="fas fa-check-double"></i><br><strong>Integrity</strong><br>Be honest and transparent</div>
+        <div class="ethics-item"><i class="fas fa-chart-line"></i><br><strong>Accountability</strong><br>Own your actions and mistakes</div>
+        <div class="ethics-item"><i class="fas fa-hand-holding-heart"></i><br><strong>Fairness</strong><br>Treat everyone equally</div>
+      </div>
+
+      <h4>Professional Responsibility Guidelines</h4>
+      <div class="tips-grid">
+        <div class="tip-card">
+          <ul class="tip-list">
+            <li><i class="fas fa-check-circle"></i> Return phone messages within one working day</li>
+            <li><i class="fas fa-check-circle"></i> Take responsibility for calls you answer - don't forward unnecessarily</li>
+            <li><i class="fas fa-check-circle"></i> Be informed about your organization's services</li>
+            <li><i class="fas fa-check-circle"></i> Never give out personal contact information of colleagues</li>
+            <li><i class="fas fa-check-circle"></i> Apologize for mistakes and offer solutions</li>
+          </ul>
+        </div>
+        <div class="tip-card">
+          <ul class="tip-list">
+            <li><i class="fas fa-check-circle"></i> Go the extra mile to serve customers</li>
+            <li><i class="fas fa-check-circle"></i> Maintain professionalism even when caller is rude</li>
+            <li><i class="fas fa-check-circle"></i> Keep confidences - don't discuss sensitive matters publicly</li>
+            <li><i class="fas fa-check-circle"></i> Dress appropriately for professional contexts</li>
+            <li><i class="fas fa-check-circle"></i> Be mindful of your tone and body language</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="email-structure" style="background: #fff8e1;">
+        <h4><i class="fas fa-quote-left"></i> Remember:</h4>
+        <p>"Each of us represents our organization. To the person on the other end of the line, we ARE the company. Good manners are a great way of showing customers that we care."</p>
+      </div>
+    </div>
+
+    <!-- ==================== WHAT WAS INTERESTING & WHAT I LEARNT ==================== -->
+    <div class="reflection-wrapper">
+      
+      <div class="reflection-card reflection-interesting">
+        <div class="reflection-title">
+          <i class="fas fa-lightbulb" style="color: #ff9800;"></i>
+          <span>What Was Interesting</span>
+        </div>
+        <ul class="reflection-list">
+          <li><i class="fas fa-smile" style="color: #ff9800;"></i> <strong>Smiling affects your voice</strong> — Smiling while on phone changes the tone of your voice and makes you sound more friendly!</li>
+          <li><i class="fas fa-clock" style="color: #ff9800;"></i> <strong>30 seconds on hold is a lifetime</strong> — Angry customers perceive hold time as much longer than it actually is</li>
+          <li><i class="fas fa-envelope" style="color: #ff9800;"></i> <strong>Subject lines matter</strong> — "Hi" as a subject line may send your email to spam folder</li>
+          <li><i class="fas fa-ban" style="color: #ff9800;"></i> <strong>"He's in a meeting" is overused</strong> — Many people don't believe it anymore; be specific about availability</li>
+          <li><i class="fas fa-dove" style="color: #ff9800;"></i> <strong>Who should hang up first?</strong> — Let the person who called hang up first</li>
+        </ul>
+      </div>
+
+      <div class="reflection-card reflection-learnt">
+        <div class="reflection-title">
+          <i class="fas fa-graduation-cap" style="color: #4caf50;"></i>
+          <span>What I Learnt</span>
+        </div>
+        <ul class="reflection-list">
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Answer calls within 2-3 rings and identify yourself clearly</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Always ask before putting someone on hold and check back regularly</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Use clear subject lines, proper greetings, and professional closings in emails</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Avoid texting language, ALL CAPS, and exclamation marks in formal emails</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Listen actively, take notes, and repeat back key information to confirm understanding</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Professional responsibility includes accountability, confidentiality, and going the extra mile</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ==================== NAVIGATION BUTTONS ==================== -->
+    <div class="nav-buttons">
+      <a href="index.html" class="nav-btn btn-home">
+        <i class="fas fa-home"></i> Back to Home
+      </a>
+      <a href="8.html" class="nav-btn btn-next">
+        Next Chapter <i class="fas fa-arrow-right"></i>
+      </a>
+      <a href="#" class="nav-btn btn-ref">
+        <i class="fas fa-book"></i> References
+      </a>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p><i class="fas fa-phone-alt"></i> Professional Etiquettes | Professional Skills Development</p>
+    <p style="font-size: 0.8rem;">"Good manners are a great way of showing customers that we care"</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

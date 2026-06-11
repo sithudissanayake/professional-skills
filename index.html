@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Professional Skills Portfolio</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e8f0fe 0%, #f0f4ff 100%);
+      color: #1a2a4f;
+    }
+
+    /* Hero Section - Clean Blue Gradient */
+    .hero {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 70px 20px;
+      text-align: center;
+      position: relative;
+      border-bottom: 5px solid #ffd700;
+    }
+
+    .profile-img {
+      width: 160px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 5px solid white;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+      margin-bottom: 5px;
+    }
+
+    .social-icons a {
+      display: inline-block;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 50%;
+      margin: 0 8px;
+      transition: all 0.3s ease;
+      color: white;
+    }
+
+    .social-icons a:hover {
+      background: #ffd700;
+      color: #1e3c72;
+      transform: translateY(-3px);
+    }
+
+    /* Section Title */
+    .section-title {
+      font-size: 2.2rem;
+      font-weight: 600;
+      margin: 50px 0 30px;
+      text-align: center;
+      color: #1e3c72;
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      border-radius: 2px;
+    }
+
+    /* Chapter Cards - Clean White Cards */
+    .chapter-card {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      height: 100%;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      border: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .chapter-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      border-color: #ffd700;
+    }
+
+    .card-img-wrapper {
+      height: 200px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-icon {
+      font-size: 80px;
+      color: white;
+      opacity: 0.8;
+    }
+
+    .chapter-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h5 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #1e3c72;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .card-content p {
+      font-size: 0.9rem;
+      color: #5a6e8a;
+      margin: 0;
+    }
+
+    .instructor-name {
+      display: inline-block;
+      background: #e8f0fe;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      margin-top: 12px;
+      color: #2a5298;
+      font-weight: 500;
+    }
+
+    /* Personal Info Bar */
+    .info-bar {
+      background: white;
+      border-radius: 20px;
+      padding: 25px 30px;
+      margin: 30px 0;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+      border-left: 5px solid #ffd700;
+    }
+
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 15px 0;
+    }
+
+    .info-icon {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.2rem;
+    }
+
+    .info-text h4 {
+      font-size: 1rem;
+      margin: 0;
+      color: #5a6e8a;
+    }
+
+    .info-text p {
+      font-size: 1.1rem;
+      margin: 0;
+      font-weight: 600;
+      color: #1e3c72;
+    }
+
+    /* Footer */
+    .footer {
+      background: #1e3c72;
+      color: white;
+      padding: 25px;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .section-title {
+        font-size: 1.6rem;
+      }
+      .info-bar {
+        padding: 20px;
+      }
+    }
+
+    /* Badge */
+    .badge-blue {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+      padding: 8px 20px;
+      border-radius: 30px;
+      display: inline-block;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <div class="hero">
+    <img src="dp.jpg" alt="Profile Photo" class="profile-img" onerror="this.src='https://via.placeholder.com/160x160/2a5298/white?text=PHOTO'">
+    <h1>Sithumini Bhagya</h1>
+    <p><i class="fas fa-graduation-cap"></i> Undergraduate | Computer Science</p>
+    <p><i class="fas fa-map-marker-alt"></i> SLIIT City Uni | Colombo, Sri Lanka</p>
+    <div class="social-icons mt-3">
+      <a href="https://www.linkedin.com/in/sithumini-dissanayake-9b610a223/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://github.com/sithudissanayake" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+    </div>
+  </div>
+
+  <div class="container py-4">
+    
+    <!-- Personal Information Bar -->
+    <div class="info-bar">
+      <div class="row">
+        <div class="col-md-4">
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-envelope"></i>
+            </div>
+            <div class="info-text">
+              <h4>Email Address</h4>
+              <p>sithuminibhagya19@gmail.com</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-phone-alt"></i>
+            </div>
+            <div class="info-text">
+              <h4>Phone Number</h4>
+              <p>+94 71 0644533</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="info-item">
+            <div class="info-icon">
+              <i class="fas fa-university"></i>
+            </div>
+            <div class="info-text">
+              <h4>University</h4>
+              <p>SLIIT City Uni, Colombo</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Portfolio Section -->
+    <h2 class="section-title">
+      <i class="fas fa-folder-open"></i> Professional Skills Portfolio
+    </h2>
+    <p class="text-center mb-4" style="color: #5a6e8a; font-size: 1rem;">
+      A comprehensive collection of professional development modules
+    </p>
+
+    <!-- Chapters Grid -->
+    <div class="row g-4">
+      
+   
+      <!-- Chapter workplace skills -->
+       <div class="col-md-6 col-lg-4">
+        <div class="chapter-card" onclick="location.href='1.html'">
+          <div class="card-img-wrapper">
+            <img src="chapter1.jpg" alt="Employability skills illustration">
+          </div>
+          <div class="card-content">
+            <h5>📘Employability & workplace skills</h5>
+            <p>Building foundation for career success</p>
+            <div class="instructor-name">
+              <i class="fas fa-user"></i> Ms. Ishara Weerasinghe
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 2 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="chapter-card" onclick="location.href='2.html'">
+          <div class="card-img-wrapper">
+            <img src="port.jpg" alt="Portfolio management illustration">
+          </div>
+          <div class="card-content">
+            <h5>📊Portfolio Management</h5>
+            <p>Showcasing your best work effectively</p>
+            <div class="instructor-name">
+              <i class="fas fa-user"></i> Ms. Ishara Weerasinghe
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 3 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="chapter-card" onclick="location.href='3.html'">
+          <div class="card-img-wrapper">
+            <img src="repo.jpg" alt="Team leadership">
+          </div>
+          <div class="card-content">
+            <h5>🍱Team leadership</h5>
+            <p>Event management and documentation skills</p>
+            <div class="instructor-name">
+              <i class="fas fa-user"></i> Ms. Ishara Weerasinghe
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 4 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="chapter-card" onclick="location.href='4.html'">
+          <div class="card-img-wrapper">
+            <img src="CV.jpg" alt="CV writing illustration">
+          </div>
+          <div class="card-content">
+            <h5>CV Writing</h5>
+            <p>Creating impactful resumes that stand out</p>
+            <div class="instructor-name">
+              <i class="fas fa-user"></i> Ms. Ishara Weerasinghe
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 5 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="chapter-card" onclick="location.href='5.html'">
+          <div class="card-img-wrapper">
+            <img src="int.jpg" alt="Interview skills illustration">
+          </div>
+          <div class="card-content">
+            <h5>🎤Interview Skills</h5>
+            <p>Mastering the art of job interviews</p>
+            <div class="instructor-name">
+              <i class="fas fa-user"></i> Ms. Ishara Weerasinghe
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Chapter 7 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="chapter-card" onclick="location.href='7.html'">
+          <div class="card-img-wrapper">
+            <img src="email.jpg" alt="Email etiquette illustration">
+          </div>
+          <div class="card-content">
+            <h5>📧 Email & Telephone Etiquettes</h5>
+            <p>Professional communication protocols</p>
+            <div class="instructor-name">
+              <i class="fas fa-user"></i> Ms. Ishara Weerasinghe
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 8 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="chapter-card" onclick="location.href='8.html'">
+          <div class="card-img-wrapper">
+            <img src="emotion.jpg" alt="Emotional intelligence illustration">
+          </div>
+          <div class="card-content">
+            <h5>❤️ Emotional Intelligence</h5>
+            <p>Understanding emotions in workplace</p>
+            <div class="instructor-name">
+              <i class="fas fa-user"></i> Ms. Kupika Joshi
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Chapter 9 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="chapter-card" onclick="location.href='9.html'">
+          <div class="card-img-wrapper">
+             <img src="codee.jpg" alt="Code of ethics illustration">
+          </div>
+          <div class="card-content">
+            <h5><i class="fas fa-gavel"></i>Code of ethics</h5>
+            <p>Understanding and adhering to professional ethical standards</p>
+            <div class="instructor-name">
+              <i class="fas fa-user"></i> Mr. Nushkan Nismi
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 10-->
+      <div class="col-md-6 col-lg-4">
+        <div class="chapter-card" onclick="location.href='10.html'">
+          <div class="card-img-wrapper">
+            <img src="nego.jpg" alt="Negotiation skills illustration">
+          </div>
+          <div class="card-content">
+            <h5><i class="fas fa-handshake"></i>Negotitation skills </h5>
+            <p>THE ART OF  NEGOTIATION</p>
+            <div class="instructor-name">
+              <i class="fas fa-user"></i> Ms S. Maneesha Aishcharya
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chapter 11 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="chapter-card" onclick="location.href='11.html'">
+          <div class="card-img-wrapper">
+            <img src="image.png" alt="Grooming and etiquette illustration">
+          </div>
+          <div class="card-content">
+            <h5><i class="fas fa-user-check"></i>Grooming & Etiquette </h5>
+            <p>Professional appearance and conduct in the workplace</p>
+            <div class="instructor-name">
+              <i class="fas fa-user"></i> Ms. Oshini Wimalasena
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- Chapter 12 -->
+      <div class="col-md-6 col-lg-4">
+        <div class="chapter-card" onclick="location.href='12.html'">
+          <div class="card-img-wrapper">
+            <img src="dine.jpg" alt="Dining etiquette illustration">
+          </div>
+          <div class="card-content">
+            <h5>🍽️ Dining Etiquettes</h5>
+            <p>Professional dining manners and protocols</p>
+            <div class="instructor-name">
+              <i class="fas fa-user"></i> Ms. Samudini Sandalika
+            </div>
+          </div>
+        </div>
+      </div>
+
+      
+    </div>
+
+    <!-- Professional Skills Summary -->
+    <div class="row mt-5">
+      <div class="col-12">
+        <div style="background: linear-gradient(135deg, #e8f0fe, #f0f4ff); border-radius: 20px; padding: 30px; text-align: center; border: 1px solid rgba(30,60,114,0.1);">
+          <i class="fas fa-certificate" style="font-size: 50px; color: #ffd700; margin-bottom: 15px;"></i>
+          <h3 style="color: #1e3c72; margin-bottom: 15px;">Professional Development Journey</h3>
+          <p style="color: #5a6e8a; max-width: 700px; margin: 0 auto;">
+            This portfolio documents my learning journey through 11 comprehensive modules covering essential professional skills, 
+            from communication and leadership to technical documentation and workplace etiquette.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <p>&copy; 2026 Sithumini Dissanayake | Professional Skills Portfolio</p>
+    <p style="font-size: 0.85rem; opacity: 0.8; margin-top: 10px;">
+      <i class="fas fa-check-circle"></i> All modules completed under guidance of industry experts
+    </p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

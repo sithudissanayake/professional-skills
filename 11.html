@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grooming & Etiquette - Professional Presence</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e8f0fe 0%, #f0f4ff 100%);
+      color: #1a2a4f;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 50px 20px;
+      text-align: center;
+      border-bottom: 5px solid #ffd700;
+    }
+
+    .header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      font-size: 1.1rem;
+      opacity: 0.95;
+    }
+
+    .container-custom {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    /* Section Cards */
+    .section-card {
+      background: white;
+      border-radius: 24px;
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+      transition: transform 0.3s;
+    }
+
+    .section-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e3c72;
+      margin-bottom: 20px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #ffd700;
+      display: inline-block;
+    }
+
+    /* Quote Box */
+    .quote-box {
+      background: linear-gradient(135deg, #e8f0fe, #f0f4ff);
+      border-left: 5px solid #ffd700;
+      padding: 25px 30px;
+      border-radius: 16px;
+      margin: 20px 0;
+      text-align: center;
+      font-style: italic;
+    }
+
+    /* Grid Layouts */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin: 20px 0;
+    }
+
+    .info-card {
+      background: linear-gradient(135deg, #f8f9fa, white);
+      border-radius: 20px;
+      padding: 20px;
+      transition: all 0.3s;
+      border: 1px solid #eef2f7;
+    }
+
+    .info-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      border-color: #ffd700;
+    }
+
+    .info-card h4 {
+      color: #1e3c72;
+      font-weight: 700;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .info-card h4 i {
+      color: #ffd700;
+    }
+
+    .info-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .info-list li {
+      padding: 8px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+    }
+
+    .info-list li i {
+      color: #ffd700;
+      font-size: 0.8rem;
+      margin-top: 4px;
+    }
+
+    /* Color Grid */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .color-box {
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      font-weight: 600;
+      color: white;
+    }
+
+    /* Checklist */
+    .checklist {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .check-item {
+      background: #e8f5e9;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-item i {
+      color: #2e7d32;
+    }
+
+    /* Greeting Examples */
+    .greeting-example {
+      background: #f8f9fa;
+      border-radius: 12px;
+      padding: 15px;
+      margin: 10px 0;
+      border-left: 4px solid #ffd700;
+    }
+
+    /* Boundary Cards */
+    .boundary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+
+    .boundary-card {
+      background: #ffebee;
+      border-radius: 16px;
+      padding: 15px;
+    }
+
+    .boundary-card.good {
+      background: #e8f5e9;
+    }
+
+    /* Reflection Cards */
+    .reflection-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin: 40px 0;
+    }
+
+    .reflection-card {
+      background: white;
+      border-radius: 24px;
+      padding: 35px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .reflection-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .reflection-interesting {
+      border-left: 5px solid #ff9800;
+    }
+
+    .reflection-learnt {
+      border-left: 5px solid #4caf50;
+    }
+
+    .reflection-title {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 25px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reflection-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .reflection-list li {
+      padding: 12px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .reflection-list li:last-child {
+      border-bottom: none;
+    }
+
+    .reflection-list li i {
+      font-size: 1.2rem;
+      margin-top: 2px;
+    }
+
+    /* Navigation Buttons */
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 20px 0 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      padding: 14px 35px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-home {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+    }
+
+    .btn-home:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(30,60,114,0.3);
+      color: white;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      color: #1e3c72;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255,215,0,0.4);
+      color: #1e3c72;
+    }
+
+    .btn-ref {
+      background: white;
+      color: #1e3c72;
+      border: 2px solid #1e3c72;
+    }
+
+    .btn-ref:hover {
+      background: #1e3c72;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer {
+      background: #1e3c72;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 { font-size: 1.6rem; }
+      .reflection-wrapper { grid-template-columns: 1fr; }
+      .reflection-title { font-size: 1.4rem; }
+      .nav-btn { padding: 10px 20px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1><i class="fas fa-user-check"></i> Grooming & Etiquette</h1>
+    <p>Professional Presence for Campus & Workplace Success</p>
+  </div>
+
+  <div class="container-custom">
+
+    <!-- Core Message -->
+    <div class="quote-box">
+      <i class="fas fa-quote-left"></i>
+      "Grooming is not about looking rich, fashionable, or perfect. Etiquette is not about acting artificial. Both are about showing respect: respect for yourself, respect for others, and respect for the opportunity in front of you."
+      <br><strong>— Ms. Oshini Wimalasena</strong>
+    </div>
+
+    <!-- What is Grooming & Etiquette -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-question-circle"></i> What is Grooming & Etiquette?</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4><i class="fas fa-hand-sparkles"></i> Grooming</h4>
+          <p>Maintaining a clean, neat, appropriate, and well-presented appearance. Includes personal hygiene, hairstyle, nails, oral care, clothing, shoes, fragrance, posture, and overall neatness.</p>
+        </div>
+        <div class="info-card">
+          <h4><i class="fas fa-hand-peace"></i> Etiquette</h4>
+          <p>Socially appropriate behavior. Includes how we greet, speak, listen, enter a room, introduce ourselves, use phones, behave in groups, respect personal space, and handle differences.</p>
+        </div>
+      </div>
+      <div class="quote-box mt-2" style="background: #fff8e1;">
+        <strong>Remember:</strong> Your appearance does not replace your talent. But it can either support your talent or distract from it.
+      </div>
+    </div>
+
+    <!-- Why First Impressions Matter -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-clock"></i> Why First Impressions Matter</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4><i class="fas fa-graduation-cap"></i> For Students</h4>
+          <ul class="info-list">
+            <li><i class="fas fa-circle"></i> Campus interviews</li>
+            <li><i class="fas fa-circle"></i> Viva voce and project presentations</li>
+            <li><i class="fas fa-circle"></i> Internships</li>
+            <li><i class="fas fa-circle"></i> Client interactions</li>
+            <li><i class="fas fa-circle"></i> Seminars and conferences</li>
+            <li><i class="fas fa-circle"></i> Networking with alumni or recruiters</li>
+            <li><i class="fas fa-circle"></i> LinkedIn profile photos and online meetings</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4><i class="fas fa-chart-line"></i> Professionalism Indicators</h4>
+          <ul class="info-list">
+            <li><i class="fas fa-circle"></i> Showing dependability</li>
+            <li><i class="fas fa-circle"></i> Being punctual and prepared</li>
+            <li><i class="fas fa-circle"></i> Communicating clearly and respectfully</li>
+            <li><i class="fas fa-circle"></i> Maintaining appropriate appearance</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Personal Branding -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-tag"></i> Personal Branding & Professionalism</h3>
+      <p><strong>When your name is mentioned, what do people think?</strong> Reliable? Late? Confident? Careless? Helpful? That is personal branding.</p>
+      <h4 class="mt-3">Elements of a Strong Student Personal Brand</h4>
+      <div class="info-grid">
+        <div class="info-card"><h4><i class="fas fa-tshirt"></i> Appearance</h4><p>Clean, neat, appropriate</p></div>
+        <div class="info-card"><h4><i class="fas fa-comments"></i> Communication</h4><p>Clear, respectful, confident</p></div>
+        <div class="info-card"><h4><i class="fas fa-clock"></i> Behavior</h4><p>Punctual, prepared, dependable</p></div>
+        <div class="info-card"><h4><i class="fas fa-mobile-alt"></i> Digital Presence</h4><p>Decent profile photo, respectful posts, professional email ID</p></div>
+        <div class="info-card"><h4><i class="fas fa-sync-alt"></i> Consistency</h4><p>Same respectful behavior with everyone</p></div>
+      </div>
+    </div>
+
+    <!-- Personal Grooming Checklist -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-check-double"></i> Personal Grooming Checklist</h3>
+      <div class="checklist">
+        <div class="check-item"><i class="fas fa-shower"></i> Body Hygiene - Regular bathing, clean clothes, deodorant</div>
+        <div class="check-item"><i class="fas fa-hand-paper"></i> Hand Hygiene - Clean hands for handshakes and documents</div>
+        <div class="check-item"><i class="fas fa-tooth"></i> Oral Care - Brush twice daily, floss, fresh breath</div>
+        <div class="check-item"><i class="fas fa-cut"></i> Hair Care - Clean, controlled, suitable for situation</div>
+        <div class="check-item"><i class="fas fa-smile"></i> Skin & Face - Practical care, not expensive products</div>
+        <div class="check-item"><i class="fas fa-hand-peace"></i> Nails - Clean, trimmed, noticed during handshakes</div>
+        <div class="check-item"><i class="fas fa-spray-can"></i> Fragrance - Light or none; respect others' sensitivities</div>
+        <div class="check-item"><i class="fas fa-tshirt"></i> Clothing - Ironed, no stains, proper fit</div>
+        <div class="check-item"><i class="fas fa-shoe-prints"></i> Shoes - Clean and polished</div>
+      </div>
+      <div class="quote-box mt-3">
+        <strong>The goal of grooming is not to attract attention. The goal is to remove distractions.</strong><br>
+        People should remember your ideas, not your bad breath, wrinkled shirt, strong perfume, dirty shoes, or untidy nails.
+      </div>
+    </div>
+
+    <!-- Dress Code & Color Coordination -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-tshirt"></i> Dress Code & Color Coordination</h3>
+      <h4>Safe Neutral Colors</h4>
+      <div class="color-grid">
+        <div class="color-box" style="background: #ffffff; color: #333; border:1px solid #ddd;">White</div>
+        <div class="color-box" style="background: #000000;">Black</div>
+        <div class="color-box" style="background: #1a237e;">Navy</div>
+        <div class="color-box" style="background: #616161;">Grey</div>
+        <div class="color-box" style="background: #8d6e63;">Beige</div>
+        <div class="color-box" style="background: #5d4037;">Brown</div>
+        <div class="color-box" style="background: #90caf9; color:#333;">Light Blue</div>
+        <div class="color-box" style="background: #fff9c4; color:#333;">Cream</div>
+      </div>
+      <h4 class="mt-3">Accent Colors (Use Sparingly)</h4>
+      <div class="color-grid">
+        <div class="color-box" style="background: #800000;">Maroon</div>
+        <div class="color-box" style="background: #f8bbd0; color:#333;">Pastel Pink</div>
+        <div class="color-box" style="background: #558b2f;">Olive</div>
+        <div class="color-box" style="background: #00838f;">Teal</div>
+        <div class="color-box" style="background: #f9a825;">Mustard</div>
+        <div class="color-box" style="background: #aed581; color:#333;">Soft Green</div>
+      </div>
+      <h4 class="mt-3">What to Avoid</h4>
+      <ul class="info-list">
+        <li><i class="fas fa-times-circle" style="color:#e53935;"></i> Too many bright colors together</li>
+        <li><i class="fas fa-times-circle" style="color:#e53935;"></i> Loud prints for formal interviews</li>
+        <li><i class="fas fa-times-circle" style="color:#e53935;"></i> Clothes that are transparent under bright light</li>
+        <li><i class="fas fa-times-circle" style="color:#e53935;"></i> Unmatched belt and shoes in formal settings</li>
+        <li><i class="fas fa-times-circle" style="color:#e53935;"></i> Distracting accessories</li>
+        <li><i class="fas fa-times-circle" style="color:#e53935;"></i> Clothes that are too tight or too loose</li>
+      </ul>
+    </div>
+
+    <!-- Social Etiquettes -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-handshake"></i> Social Etiquettes</h3>
+      
+      <h4>Greeting Others Properly</h4>
+      <div class="greeting-example">
+        <strong>For a professor:</strong> "Good morning, Professor Sharma. I'm Arjun from final-year Mechanical Engineering. May I discuss my project doubt with you?"
+      </div>
+      <div class="greeting-example">
+        <strong>For a recruiter:</strong> "Good morning. I'm Nisha, final-year MBA student specializing in HR. Thank you for visiting our campus."
+      </div>
+      <div class="greeting-example">
+        <strong>For a guest speaker:</strong> "Good afternoon, ma'am. Your session on entrepreneurship was very useful. I especially liked the point about customer interviews."
+      </div>
+      <div class="greeting-example">
+        <strong>For a senior at internship:</strong> "Good morning. I'm Rohan, the new intern from XYZ University. I'm looking forward to learning from the team."
+      </div>
+
+      <h4 class="mt-3">Handshake Etiquette</h4>
+      <ul class="info-list">
+        <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> Wait for the other person's cue</li>
+        <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> Keep handshake brief and confident</li>
+        <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> Avoid crushing grip or limp hand</li>
+        <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> Respect if someone does not shake hands (cultural, religious, or health reasons)</li>
+        <li><i class="fas fa-check-circle" style="color:#4caf50;"></i> A nod, smile, or "Good morning" is also professional</li>
+      </ul>
+
+      <h4 class="mt-3">Professional Listening Etiquette</h4>
+      <ul class="info-list">
+        <li><i class="fas fa-check-circle"></i> Not interrupting</li>
+        <li><i class="fas fa-check-circle"></i> Nodding occasionally</li>
+        <li><i class="fas fa-check-circle"></i> Taking notes when appropriate</li>
+        <li><i class="fas fa-check-circle"></i> Asking relevant questions</li>
+        <li><i class="fas fa-check-circle"></i> Not checking phone</li>
+        <li><i class="fas fa-check-circle"></i> Not whispering while someone speaks</li>
+      </ul>
+    </div>
+
+    <!-- Respecting Diversity & Boundaries -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-globe"></i> Respecting Diversity & Personal Boundaries</h3>
+      
+      <h4>Types of Boundaries</h4>
+      <div class="boundary-grid">
+        <div class="boundary-card">Physical boundaries: personal space, touch, photos</div>
+        <div class="boundary-card">Emotional boundaries: not forcing personal sharing</div>
+        <div class="boundary-card">Digital boundaries: not adding to groups without need</div>
+        <div class="boundary-card">Professional boundaries: not overly familiar with teachers/recruiters</div>
+        <div class="boundary-card">Conversation boundaries: avoiding sensitive topics</div>
+      </div>
+
+      <h4 class="mt-3">Boundary Violations to Avoid</h4>
+      <ul class="info-list">
+        <li><i class="fas fa-times-circle" style="color:#e53935;"></i> Touching someone's hair, clothes, hijab, turban without permission</li>
+        <li><i class="fas fa-times-circle" style="color:#e53935;"></i> Taking photos or videos without consent</li>
+        <li><i class="fas fa-times-circle" style="color:#e53935;"></i> Commenting on body weight, skin, height, or attractiveness</li>
+        <li><i class="fas fa-times-circle" style="color:#e53935;"></i> Asking about salary, family income, relationship status, religion</li>
+        <li><i class="fas fa-times-circle" style="color:#e53935;"></i> Standing too close in a queue or conversation</li>
+      </ul>
+
+      <h4 class="mt-3">Boundary-Respecting Phrases</h4>
+      <div class="info-grid">
+        <div class="info-card"><i class="fas fa-check-circle"></i> "Is this a good time to discuss the assignment?"</div>
+        <div class="info-card"><i class="fas fa-check-circle"></i> "May I take a photo of the group?"</div>
+        <div class="info-card"><i class="fas fa-check-circle"></i> "I respect your view. I see it differently."</div>
+        <div class="info-card"><i class="fas fa-check-circle"></i> "I prefer not to discuss that, but happy to talk about the project."</div>
+      </div>
+
+      <div class="quote-box mt-3">
+        <strong>If you accidentally cross a boundary:</strong> "I'm sorry. I didn't realize that made you uncomfortable. I won't repeat it."<br>
+        <span style="color: #e53935;">Do NOT say: "You are too sensitive."</span>
+      </div>
+    </div>
+
+    <!-- Digital Etiquette -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-laptop"></i> Digital Etiquette</h3>
+      <div class="info-grid">
+        <div class="info-card"><h4><i class="fas fa-envelope"></i> Email Etiquette</h4><ul class="info-list"><li><i class="fas fa-circle"></i> Use professional email ID</li><li><i class="fas fa-circle"></i> Clear subject lines</li><li><i class="fas fa-circle"></i> Proper greetings and closings</li></ul></div>
+        <div class="info-card"><h4><i class="fas fa-comment-dots"></i> Messaging Etiquette</h4><ul class="info-list"><li><i class="fas fa-circle"></i> Respect working hours</li><li><i class="fas fa-circle"></i> Don't add people to groups without permission</li><li><i class="fas fa-circle"></i> Be concise and clear</li></ul></div>
+        <div class="info-card"><h4><i class="fas fa-video"></i> Online Meetings</h4><ul class="info-list"><li><i class="fas fa-circle"></i> Mute when not speaking</li><li><i class="fas fa-circle"></i> Professional background</li><li><i class="fas fa-circle"></i> Dress appropriately</li></ul></div>
+        <div class="info-card"><h4><i class="fas fa-instagram"></i> Social Media</h4><ul class="info-list"><li><i class="fas fa-circle"></i> Think before posting</li><li><i class="fas fa-circle"></i> Decent profile photo</li><li><i class="fas fa-circle"></i> Respectful comments</li></ul></div>
+      </div>
+    </div>
+
+    <!-- Before Leaving the Room Checklist -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-clipboard-check"></i> Grooming Check: Before Leaving the Room</h3>
+      <div class="checklist">
+        <div class="check-item"><i class="fas fa-check"></i> Select outfit the previous night</div>
+        <div class="check-item"><i class="fas fa-check"></i> Iron clothes</div>
+        <div class="check-item"><i class="fas fa-check"></i> Check for stains, missing buttons, loose threads</div>
+        <div class="check-item"><i class="fas fa-check"></i> Clean shoes</div>
+        <div class="check-item"><i class="fas fa-check"></i> Arrange documents</div>
+        <div class="check-item"><i class="fas fa-check"></i> Pack pen, notebook, ID card, resume, certificates</div>
+        <div class="check-item"><i class="fas fa-check"></i> Charge phone and laptop</div>
+        <div class="check-item"><i class="fas fa-check"></i> Check travel time</div>
+      </div>
+    </div>
+
+    <!-- What Was Interesting & What I Learnt -->
+    <div class="reflection-wrapper">
+      
+      <div class="reflection-card reflection-interesting">
+        <div class="reflection-title">
+          <i class="fas fa-lightbulb" style="color: #ff9800;"></i>
+          <span>What Was Interesting</span>
+        </div>
+        <ul class="reflection-list">
+          <li><i class="fas fa-hand-sparkles" style="color: #ff9800;"></i> <strong>Grooming is about removing distractions</strong> — People should remember your ideas, not your appearance flaws</li>
+          <li><i class="fas fa-percent" style="color: #ff9800;"></i> <strong>First impressions are formed quickly</strong> — Campus interviews, viva voce, and networking all depend on professional presence</li>
+          <li><i class="fas fa-tag" style="color: #ff9800;"></i> <strong>Personal branding is what people think when they hear your name</strong> — It's built through consistent habits, not just online profiles</li>
+          <li><i class="fas fa-boundary" style="color: #ff9800;"></i> <strong>Boundaries are invisible but important</strong> — Respecting personal space and privacy is a key professional skill</li>
+          <li><i class="fas fa-smile" style="color: #ff9800;"></i> <strong>Greetings open doors</strong> — A proper introduction in 10 seconds can create a lasting positive impression</li>
+        </ul>
+      </div>
+
+      <div class="reflection-card reflection-learnt">
+        <div class="reflection-title">
+          <i class="fas fa-graduation-cap" style="color: #4caf50;"></i>
+          <span>What I Learnt</span>
+        </div>
+        <ul class="reflection-list">
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Grooming and etiquette show respect — for yourself, others, and the opportunity</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Daily hygiene checklist: body, hands, oral care, hair, skin, nails, fragrance, clothing, shoes</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Safe neutral colors (white, navy, grey, beige) are best for professional settings</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Greetings should include eye contact, respectful tone, name introduction, and purpose</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Professional listening means not interrupting, taking notes, and asking relevant questions</li>
+          <li><i class="fas fa-check-circle" style="color: #4caf50;"></i> Always respect personal boundaries and apologize if you accidentally cross one</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+      <a href="index.html" class="nav-btn btn-home">
+        <i class="fas fa-home"></i> Back to Home
+      </a>
+      <a href="12.html" class="nav-btn btn-next">
+        Next Chapter <i class="fas fa-arrow-right"></i>
+      </a>
+      <a href="#" class="nav-btn btn-ref">
+        <i class="fas fa-book"></i> References
+      </a>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p><i class="fas fa-user-check"></i> Grooming & Etiquette | Professional Skills Development</p>
+    <p style="font-size: 0.8rem;">"Grooming and etiquette are about showing respect: respect for yourself, respect for others, and respect for the opportunity in front of you."</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

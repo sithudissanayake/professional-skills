@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Code of Ethics - Professional Responsibilities</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e8f0fe 0%, #f0f4ff 100%);
+      color: #1a2a4f;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 5px solid #ffd700;
+    }
+
+    .header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .container-custom {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    .section-card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      margin-bottom: 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #1e3c72;
+      margin-bottom: 15px;
+      padding-bottom: 8px;
+      border-bottom: 3px solid #ffd700;
+      display: inline-block;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin: 15px 0;
+    }
+
+    .info-card {
+      background: #f8f9fa;
+      border-radius: 16px;
+      padding: 18px;
+      border-left: 4px solid #ffd700;
+    }
+
+    .info-card h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e3c72;
+      margin-bottom: 10px;
+    }
+
+    .info-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .info-list li {
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .info-list li i {
+      color: #ffd700;
+      font-size: 0.8rem;
+    }
+
+    .definition-box {
+      background: linear-gradient(135deg, #e8f0fe, #f0f4ff);
+      padding: 15px 20px;
+      border-radius: 12px;
+      margin: 10px 0;
+    }
+
+    .reflection-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 25px;
+      margin: 30px 0;
+    }
+
+    .reflection-card {
+      background: white;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+
+    .reflection-interesting {
+      border-left: 5px solid #ff9800;
+    }
+
+    .reflection-learnt {
+      border-left: 5px solid #4caf50;
+    }
+
+    .reflection-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reflection-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .reflection-list li {
+      padding: 8px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9rem;
+      border-bottom: 1px solid #eef2f7;
+    }
+
+    .reflection-list li:last-child {
+      border-bottom: none;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 30px 0 20px;
+    }
+
+    .nav-btn {
+      padding: 12px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-home {
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      color: white;
+    }
+
+    .btn-home:hover {
+      transform: translateY(-3px);
+      color: white;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #ffd700, #ffed4e);
+      color: #1e3c72;
+    }
+
+    .btn-next:hover {
+      transform: translateY(-3px);
+      color: #1e3c72;
+    }
+        .btn-ref {
+      background: white;
+      color: #1e3c72;
+      border: 2px solid #1e3c72;
+    }
+
+    .btn-ref:hover {
+      background: #1e3c72;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .footer {
+      background: #1e3c72;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 20px;
+      font-size: 0.85rem;
+    }
+
+      @media (max-width: 768px) {
+      .header h1 { font-size: 1.6rem; }
+      .reflection-wrapper { grid-template-columns: 1fr; }
+      .leadership-grid { grid-template-columns: 1fr; }
+      .reflection-title { font-size: 1.4rem; }
+      .nav-btn { padding: 10px 20px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <h1><i class="fas fa-gavel"></i> Code of Ethics</h1>
+    <p>Professional Responsibilities in Computing</p>
+  </div>
+
+  <div class="container-custom">
+
+    <!-- Profession & Professionalism -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-briefcase"></i> Profession & Professionalism</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4><i class="fas fa-graduation-cap"></i> What is a Profession?</h4>
+          <p>A calling requiring specialized knowledge, academic preparation, and service to society.</p>
+        </div>
+        <div class="info-card">
+          <h4><i class="fas fa-user-tie"></i> Who is a Professional?</h4>
+          <p>Possesses expert knowledge, works to standards, accepts ethical responsibilities, serves society.</p>
+        </div>
+        <div class="info-card">
+          <h4><i class="fas fa-chart-line"></i> Professionalism</h4>
+          <p>Behavior and attitude of professionals — commitment to quality, ethical conduct, accountability.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ethics & Code of Ethics -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-balance-scale"></i> Ethics & Code of Ethics</h3>
+      <div class="definition-box">
+        <p><strong>Ethics:</strong> A set of beliefs about right and wrong behavior — honesty, fairness, respect.</p>
+      </div>
+      <div class="definition-box">
+        <p><strong>Code of Ethics:</strong> A formal guideline for professional behavior. Defines acceptable conduct and helps resolve ethical dilemmas.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4><i class="fas fa-question-circle"></i> Why Ethics?</h4>
+          <ul class="info-list">
+            <li><i class="fas fa-check"></i> Guides decision making</li>
+            <li><i class="fas fa-check"></i> Prevents harm</li>
+            <li><i class="fas fa-check"></i> Builds trust</li>
+            <li><i class="fas fa-check"></i> Protects stakeholders</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4><i class="fas fa-file-alt"></i> Purpose of Codes</h4>
+          <ul class="info-list">
+            <li><i class="fas fa-check"></i> Inspire ethical behavior</li>
+            <li><i class="fas fa-check"></i> Educate professionals</li>
+            <li><i class="fas fa-check"></i> Provide guidance</li>
+            <li><i class="fas fa-check"></i> Define responsibilities</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Responsibilities -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-tasks"></i> Responsibilities of Professionals</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4><i class="fas fa-user"></i> To Clients</h4>
+          <ul class="info-list">
+            <li><i class="fas fa-check"></i> Deliver quality systems</li>
+            <li><i class="fas fa-check"></i> Protect data</li>
+            <li><i class="fas fa-check"></i> Maintain confidentiality</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4><i class="fas fa-building"></i> To Employers</h4>
+          <ul class="info-list">
+            <li><i class="fas fa-check"></i> Perform duties competently</li>
+            <li><i class="fas fa-check"></i> Protect organizational assets</li>
+            <li><i class="fas fa-check"></i> Follow policies</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4><i class="fas fa-users"></i> To Colleagues</h4>
+          <ul class="info-list">
+            <li><i class="fas fa-check"></i> Respect others</li>
+            <li><i class="fas fa-check"></i> Collaborate effectively</li>
+            <li><i class="fas fa-check"></i> Support teamwork</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4><i class="fas fa-globe"></i> To Society</h4>
+          <ul class="info-list">
+            <li><i class="fas fa-check"></i> Protect public safety</li>
+            <li><i class="fas fa-check"></i> Avoid harmful systems</li>
+            <li><i class="fas fa-check"></i> Promote fairness</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Professional Bodies & Codes -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-building"></i> Professional Bodies & Their Codes</h3>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4><i class="fas fa-leaf"></i> CSSL</h4>
+          <p>Computer Society of Sri Lanka — Professionalism, honesty, competence, contribution to national development.</p>
+        </div>
+        <div class="info-card">
+          <h4><i class="fas fa-microchip"></i> IEEE</h4>
+          <p>Prioritize safety, avoid conflicts, be honest, improve technical competence.</p>
+        </div>
+        <div class="info-card">
+          <h4><i class="fas fa-laptop-code"></i> ACM</h4>
+          <p>Contribute to society, avoid harm, be trustworthy, respect privacy and intellectual property.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ethical Decision Making -->
+    <div class="section-card">
+      <h3 class="section-title"><i class="fas fa-brain"></i> Ethical Decision Making</h3>
+      <div class="definition-box">
+        <p>Ethical decisions require considering: <strong>Stakeholders, Consequences, Responsibilities, and Alternatives</strong>.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h4><i class="fas fa-exclamation-triangle"></i> Ethical Dilemmas in Computing</h4>
+          <ul class="info-list">
+            <li><i class="fas fa-circle"></i> Releasing untested software</li>
+            <li><i class="fas fa-circle"></i> Data privacy breaches</li>
+            <li><i class="fas fa-circle"></i> Algorithm bias</li>
+            <li><i class="fas fa-circle"></i> Intellectual property misuse</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h4><i class="fas fa-sync-alt"></i> Continuous Development</h4>
+          <ul class="info-list">
+            <li><i class="fas fa-circle"></i> Reflect on ethical behavior</li>
+            <li><i class="fas fa-circle"></i> Update knowledge</li>
+            <li><i class="fas fa-circle"></i> Engage with professional communities</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- What Was Interesting & What I Learnt -->
+    <div class="reflection-wrapper">
+      <div class="reflection-card reflection-interesting">
+        <div class="reflection-title">
+          <i class="fas fa-lightbulb" style="color: #ff9800;"></i>
+          <span>What Was Interesting</span>
+        </div>
+        <ul class="reflection-list">
+          <li><i class="fas fa-star"></i> Computing professionals impact healthcare, finance, and infrastructure globally</li>
+          <li><i class="fas fa-star"></i> Professional bodies (CSSL, IEEE, ACM) establish ethical standards</li>
+          <li><i class="fas fa-star"></i> Ethics isn't just about avoiding harm — it's about building trust</li>
+        </ul>
+      </div>
+      <div class="reflection-card reflection-learnt">
+        <div class="reflection-title">
+          <i class="fas fa-graduation-cap" style="color: #4caf50;"></i>
+          <span>What I Learnt</span>
+        </div>
+        <ul class="reflection-list">
+          <li><i class="fas fa-check"></i> Professionals have responsibilities to clients, employers, colleagues, and society</li>
+          <li><i class="fas fa-check"></i> Codes of ethics guide behavior and help resolve dilemmas</li>
+          <li><i class="fas fa-check"></i> Ethical awareness prevents harm and maintains professional reputation</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+      <a href="index.html" class="nav-btn btn-home">
+        <i class="fas fa-home"></i> Back to Home
+      </a>
+      <a href="10.html" class="nav-btn btn-next">
+        Next Chapter <i class="fas fa-arrow-right"></i>
+      </a>
+            <a href="#" class="nav-btn btn-ref">
+        <i class="fas fa-book"></i> References
+      </a>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    <p><i class="fas fa-gavel"></i> Code of Ethics | Professional Responsibilities in Computing</p>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
